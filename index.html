@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>はあって言うゲーム</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="titleScreen" class="card title-card">
+      <h1>はあって<ruby>言<rt>い</rt></ruby>うゲーム</h1>
+      <div class="intro">
+        <svg class="face" viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="82" r="73" fill="#f8a6c6"/>
+          <circle cx="80" cy="76" r="72" fill="#fff1bf" stroke="#65304c" stroke-width="3"/>
+          <path d="M41 66q12-18 24 0m30 0q12-18 24 0"
+                fill="none" stroke="#65304c" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="38" cy="87" rx="12" ry="6" fill="#f8a6c6"/>
+          <ellipse cx="122" cy="87" rx="12" ry="6" fill="#f8a6c6"/>
+          <path d="M52 90h56q-6 30-28 30T52 90" fill="#65304c"/>
+          <ellipse cx="80" cy="110" rx="12" ry="5" fill="#f8a6c6"/>
+        </svg>
+        <div>
+          <p>おだいの かおを 2びょう キープ！</p>
+          <p>赤くなったら「はあ」と いおう</p>
+          <p class="muted">赤くなったら かおを ゆるめて OK</p>
+        </div>
+      </div>
+      <button id="start" type="button">スタート</button>
+    </section>
+
+    <section id="gameScreen" hidden>
+      <h1>はあって言うゲーム</h1>
+      <div class="game-grid">
+        <div class="card task-card">
+          <p id="round" class="muted"></p>
+          <h2 id="task"></h2>
+          <div id="word">はあ</div>
+          <p id="hint"></p>
+          <progress id="meter" max="2" value="0"
+                    aria-label="表情をキープした時間"></progress>
+          <p id="status" role="status"></p>
+          <p id="substatus" class="muted"></p>
+          <button id="retrySpeech" type="button" hidden>マイクを もういちど使う</button>
+        </div>
+        <div class="camera">
+          <p id="cameraWait">カメラ映像を まっています</p>
+          <video id="video" autoplay muted playsinline aria-label="カメラ映像"></video>
+        </div>
+      </div>
+    </section>
+
+    <section id="doneScreen" class="card title-card" hidden>
+      <p>3 / 3 CLEAR!</p>
+      <h1><ruby>全問正解<rt>ぜんもんせいかい</rt></ruby>！</h1>
+      <p>おめでとう！</p>
+      <button id="home" type="button">スタートにもどる</button>
+    </section>
+
+    <section id="errorScreen" class="card title-card" hidden>
+      <h1>じゅんびを かくにんしてね</h1>
+      <p id="errorText" role="alert"></p>
+      <button id="retry" type="button">もういちど ためす</button>
+    </section>
+  </main>
+  <div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
